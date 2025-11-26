@@ -1,0 +1,108 @@
+/* Wrapper to center the login/register card */
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  box-sizing: border-box;
+}
+
+/* Frosted glass card */
+.glass-card {
+  width: 350px;
+  padding: 35px 30px;
+  border-radius: 20px;
+
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+
+  text-align: center;
+  animation: fadeIn 0.7s ease;
+}
+
+/* Title styling */
+.title {
+  color: #ffffff;
+  font-size: 26px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* Frosted inputs */
+.glass-input {
+  width: 90%;
+  padding: 12px;
+  margin: 8px 0;
+
+  background: rgba(255, 255, 255, 0.18);
+  border: none;
+  outline: none;
+
+  color: #fff;
+  font-size: 15px;
+
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+
+  transition: 0.3s ease;
+}
+
+/* Placeholder styling */
+.glass-input::placeholder {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* Input focus effect */
+.glass-input:focus {
+  background: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 0 12px #00eaff;
+}
+
+/* Glass button */
+.glass-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: linear-gradient(135deg, #00d4ff, #0094ff);
+  color: #fff;
+
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Button hover pop */
+.glass-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #00eaff;
+}
+
+/* Error / success message */
+.error-msg {
+  margin-top: 12px;
+  color: #ff6b6b;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Smooth fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,37 @@
+.glass-nav {
+  width: 100%;
+  padding: 10px 30px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  box-sizing: border-box;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  margin: 0;
+  font-size: 1.5rem;
+  color: white;
+}
+
+.logout-btn {
+  padding: 8px 30px;
+  border-radius: 10px;
+  border: none;
+
+  background: rgba(255, 70, 70, 0.8);
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background: rgb(255, 40, 40);
+}

@@ -1,31 +1,39 @@
 import { useEffect, useState } from "react";
 import api from "../api";
+import Navbar from "../components/Navbar";
+import "./Dashboard.css";
 
 export default function Dashboard() {
   const [vulns, setVulns] = useState([]);
 
   useEffect(() => {
-    const fetchVulns = async () => {
-      try {
-        const res = await api.get("/vulnerabilities");
-        setVulns(res.data);
-      } catch (err) {
-        console.error("Error fetching vulnerabilities:", err);
-      }
+    const fetchV = async () => {
+      const res = await api.get("/vulnerabilities");
+      setVulns(res.data);
     };
-
-    fetchVulns();
+    fetchV();
   }, []);
 
   return (
-    <div>
-      <h1>Vulnerabilities</h1>
-      {vulns.map((v) => (
-        <div key={v.id}>
-          <h3>{v.title}</h3>
-          <p>Severity: {v.severity}</p>
+    <>
+      <Navbar />
+      <div className="dashboard-content">
+        <h1>Vulnerabilities</h1>
+
+        <div className="vuln-grid">
+          {vulns.map((v) => (
+            <div className="vuln-card" key={v.id}>
+              <h3>{v.title}</h3>
+              <p>
+                <b>Severity:</b> {v.severity}
+              </p>
+              <p>
+                <b>Status:</b> {v.status}
+              </p>
+            </div>
+          ))}
         </div>
-      ))}
-    </div>
+      </div>
+    </>
   );
 }
